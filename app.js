@@ -23,6 +23,32 @@ function initGlobal() {
   }
 }
 
+function initPageContent() {
+  const content = portfolioData?.content || {};
+  const hero = content.hero || {};
+  const textBindings = [
+    ['heroStatus', hero.status],
+    ['heroGreeting', hero.greeting],
+    ['heroPrimaryAction', hero.primaryAction],
+    ['heroSecondaryAction', hero.secondaryAction]
+  ];
+
+  Object.entries(content.sections || {}).forEach(([section, sectionCopy]) => {
+    const copy = sectionCopy || {};
+    textBindings.push(
+      [`${section}SectionLabel`, copy.label],
+      [`${section}HeadingStart`, copy.headingStart],
+      [`${section}HeadingEmphasis`, copy.headingEmphasis],
+      [`${section}SectionSubtitle`, copy.subtitle]
+    );
+  });
+
+  textBindings.forEach(([id, value]) => {
+    const element = document.getElementById(id);
+    if (element && typeof value === 'string') element.textContent = value;
+  });
+}
+
 function parseMarkdownLink(value) {
   if (typeof value !== 'string') {
     return { label: '', href: '' };
@@ -200,8 +226,8 @@ function initHero() {
   };
 
   if (elements.heroName) elements.heroName.textContent = profile.name || '';
-  if (elements.heroRole) elements.heroRole.textContent = profile.title || '';
-  if (elements.heroBio) elements.heroBio.textContent = profile.bio || '';
+  if (elements.heroRole) elements.heroRole.textContent = profile.headline || profile.title || '';
+  if (elements.heroBio) elements.heroBio.textContent = profile.tagline || profile.bio || '';
   if (elements.heroLocation) {
     if (profile.location) {
       elements.heroLocation.textContent = profile.location;
@@ -248,11 +274,7 @@ function initAbout() {
     return;
   }
 
-  const highlights = [
-    { icon: 'cloud', label: 'Cloud & DevOps', desc: 'AWS, Docker, CI/CD' },
-    { icon: 'users', label: 'Community Leader', desc: 'AWS Cloud Club Captain' },
-    { icon: 'star', label: 'Open Source', desc: 'GSSoC \'24 Contributor' }
-  ];
+  const highlights = portfolioData?.content?.aboutHighlights || [];
 
   let html = '';
 
@@ -270,7 +292,7 @@ function initAbout() {
               </div>
               <div>
                 <p style="font-size: 0.75rem; font-weight: 600; color: hsl(var(--foreground));">${h.label}</p>
-                <p style="font-size: 0.6875rem; color: hsl(var(--muted-foreground));">${h.desc}</p>
+                <p style="font-size: 0.6875rem; color: hsl(var(--muted-foreground));">${h.description || ''}</p>
               </div>
             </div>
           `).join('')}
@@ -614,6 +636,7 @@ function initContact() {
   const codingProfiles = portfolioData?.codingProfiles;
   const contactContent = document.getElementById('contactContent');
   const contactSection = document.getElementById('contact');
+  const contactCopy = portfolioData?.content?.contact || {};
 
   if (!contactContent) return;
   if (!profile && (!codingProfiles || codingProfiles.length === 0)) {
@@ -639,13 +662,13 @@ function initContact() {
           <div>
             <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
               <i data-lucide="sparkles" style="width: 0.875rem; height: 0.875rem; color: hsl(var(--primary));"></i>
-              <span style="font-size: 0.75rem; color: hsl(var(--primary)); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Open to work</span>
+              <span style="font-size: 0.75rem; color: hsl(var(--primary)); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">${contactCopy.availabilityLabel || 'Open to work'}</span>
             </div>
-            <p style="color: hsl(var(--foreground)); font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 1.125rem; margin-bottom: 0.25rem;">Looking for internships & full-time roles</p>
-            <p style="font-size: 0.875rem; color: hsl(var(--muted-foreground));">Full-Stack Development · React · Node.js · Next.js</p>
+            <p style="color: hsl(var(--foreground)); font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 1.125rem; margin-bottom: 0.25rem;">${contactCopy.availabilityTitle || 'Looking for internships & full-time roles'}</p>
+            <p style="font-size: 0.875rem; color: hsl(var(--muted-foreground));">${contactCopy.focus || 'Full-Stack Development · React · Node.js · Next.js'}</p>
           </div>
           <a href="mailto:${profile.email}" class="btn-primary" style="align-self: flex-start;">
-            Send email
+            ${contactCopy.emailAction || 'Send email'}
             <i data-lucide="arrow-up-right" style="width: 0.875rem; height: 0.875rem;"></i>
           </a>
         </div>
@@ -732,6 +755,7 @@ function initScrollAnimations() {
 document.addEventListener('DOMContentLoaded', () => {
   normalizePortfolioData();
   initGlobal();
+  initPageContent();
   initNavigation();
   initHero();
   initAbout();

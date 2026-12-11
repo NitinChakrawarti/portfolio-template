@@ -143,5 +143,41 @@ label: "Contact",
 href: "#contact"
 }
 ],
-codingProfiles: []
+codingProfiles: [],
+content: {
+hero: {
+status: "Available for opportunities",
+greeting: "Hi, I'm ",
+primaryAction: "View my work",
+secondaryAction: "Get in touch"
+},
+sections: {
+about: { label: "About", headingStart: "A bit about ", headingEmphasis: "me" },
+skills: { label: "Skills", headingStart: "Technologies I ", headingEmphasis: "work with" },
+experience: {
+label: "Experience",
+headingStart: "Where I've ",
+headingEmphasis: "worked",
+subtitle: "Explore my professional experience."
+},
+projects: { label: "Projects", headingStart: "Selected ", headingEmphasis: "work" },
+contact: {
+label: "Contact",
+headingStart: "Let's ",
+headingEmphasis: "connect",
+subtitle: "Open to opportunities and collaborations. Feel free to reach out — I'll get back to you soon."
+}
+},
+aboutHighlights: [
+{ icon: "cloud", label: "Cloud & DevOps", description: "AWS and cloud-native solutions" },
+{ icon: "code-2", label: "Full Stack Development", description: "Modern web applications" },
+{ icon: "award", label: "Certifications", description: "Postman Basics" }
+],
+contact: {
+availabilityLabel: "Open to work",
+availabilityTitle: "Looking for internships & full-time roles",
+focus: "Full-Stack Development · React · Node.js · Next.js",
+emailAction: "Send email"
+}
+}
 };
